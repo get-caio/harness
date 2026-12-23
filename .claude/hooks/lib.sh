@@ -71,6 +71,11 @@ gate_on() {
   [ "$(jq -r --arg g "$1" 'if .gates[$g] == false then "false" else "true" end' "$HARNESS_CONFIG" 2>/dev/null)" != "false" ]
 }
 
+# gate_opt_in <name>: true only when .gates.<name> is explicitly true.
+gate_opt_in() {
+  [ "$(jq -r --arg g "$1" '.gates[$g] == true' "$HARNESS_CONFIG" 2>/dev/null)" = "true" ]
+}
+
 config_value() { jq -r "$1 // empty" "$HARNESS_CONFIG" 2>/dev/null; }
 
 block() { printf '❌ BLOCKED: %s\n' "$1" >&2; exit 2; }
