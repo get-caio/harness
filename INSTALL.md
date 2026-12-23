@@ -48,12 +48,12 @@ Copy `AGENTS.md` from this repo and fill in the product's stack and paths. Keep 
     "testOnEdit": true,
     "format": true,
     "codexReview": true,
-    "sounds": true
+    "sounds": false
   }
 }
 ```
 
-Every gate defaults to on; list only the ones you turn off. `"secretScanner": "gitleaks"` swaps the built-in scanner for gitleaks where it is installed. In a monorepo where a full typecheck takes minutes or runs out of memory, set `"typecheck": false` and let CI carry it. `HARNESS.md` → Gates describes each one.
+Every gate defaults to on except `sounds`, which stays off unless set to `true` (the app has its own notification sound setting); list only the ones you change. `"secretScanner": "gitleaks"` swaps the built-in scanner for gitleaks where it is installed. In a monorepo where a full typecheck takes minutes or runs out of memory, set `"typecheck": false` and let CI carry it. `HARNESS.md` → Gates describes each one.
 
 ### Verify
 

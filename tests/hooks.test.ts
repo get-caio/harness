@@ -683,3 +683,34 @@ describe("secret-scan", () => {
     ).toBe(0);
   });
 });
+
+describe("sounds", () => {
+  // A fake afplay on PATH records whether a hook tried to play anything.
+  function plays(script: string, config: string) {
+    writeFileSync(join(repo, ".claude/harness.json"), config);
+    const bin = mkdtempSync(join(tmpdir(), "harness-afplay-"));
+    const marker = join(bin, "played");
+    writeFileSync(join(bin, "afplay"), `#!/bin/sh\ntouch "${marker}"\n`, {
+      mode: 0o755,
+    });
+    Bun.spawnSync(["bash", join(hooksDir, script)], {
+      cwd: repo,
+      stdin: Buffer.from(JSON.stringify({ cwd: repo })),
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH ?? ""}` },
+    });
+    for (let i = 0; i < 20 && !existsSync(marker); i++) Bun.sleepSync(25);
+    const played = existsSync(marker);
+    rmSync(bin, { recursive: true, force: true });
+    writeFileSync(join(repo, ".claude/harness.json"), "{}");
+    return played;
+  }
+
+  test.each(["stop.sh", "notify.sh"])(
+    "%s is silent unless sounds is set to true",
+    (script) => {
+      expect(plays(script, "{}")).toBe(false);
+      expect(plays(script, '{"gates":{"sounds":false}}')).toBe(false);
+      expect(plays(script, '{"gates":{"sounds":true}}')).toBe(true);
+    },
+  );
+});

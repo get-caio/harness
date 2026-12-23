@@ -167,7 +167,6 @@ describe("HARNESS.md", () => {
     const gates = new Set(
       [...scripts.matchAll(/gate_on ([a-zA-Z]+)/g)].map((m) => m[1]!),
     );
-    gates.delete("sounds");
     expect(gates.size).toBeGreaterThan(5);
     for (const g of gates) expect(harness).toContain("`" + g + "`");
   });

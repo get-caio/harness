@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "caio-build-harness",
-      "version": "4.0.1",
+      "version": "4.0.2",
       "description": "CAIO Build Harness \u2014 blocking safety gates, orchestrated sessions, review workflows and domain skills for team projects.",
       "source": "./.claude",
       "tags": ["development", "agents", "team", "full-stack"]
